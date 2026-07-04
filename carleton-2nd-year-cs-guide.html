@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A peer-built field guide to second year of Carleton's BCS Honours: every core COMP course rated, real offering patterns, prerequisite chains, get-ahead options, and five full-year schedule builds.">
+<title>Second Year, Mapped — Carleton BCS Course Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SECOND YEAR, MAPPED — design tokens
+   Concept: Carleton tunnel-network wayfinding. Prerequisites
+   are tunnels; courses are junctions. Fall runs warm, Winter
+   runs cold, everywhere on the page.
+   ============================================================ */
+:root{
+  --concrete:#F3F3EE;        /* page: poured-concrete grey    */
+  --panel:#FFFFFF;
+  --panel-soft:#FAFAF7;
+  --ink:#1A1B1D;
+  --ink-soft:#4B4D52;
+  --ink-faint:#7A7C82;
+  --line:#DCDCD4;
+  --line-strong:#B9B9AF;
+  --cu-red:#C8102E;          /* Carleton red: warnings, heavy  */
+  --cu-red-soft:#FBEBEE;
+  --fall:#B96A1E;            /* turning-leaf ochre             */
+  --fall-bg:#F9EEDF;
+  --winter:#33628F;          /* canal-ice blue                 */
+  --winter-bg:#E7EFF6;
+  --summer:#2F7A50;
+  --summer-bg:#E4F1E9;
+  --gate:#5A5C63;
+  --gate-bg:#ECECE7;
+  --ok:#2F7A50;
+  --mid:#B96A1E;
+  --hot:#C8102E;
+  --focus:#1A1B1D;
+  --radius:10px;
+  --radius-sm:6px;
+  --shadow:0 1px 2px rgba(26,27,29,.06), 0 6px 18px -8px rgba(26,27,29,.12);
+  --disp:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; scroll-padding-top:76px;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important; transition:none!important;}
+}
+body{
+  background:var(--concrete);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+a:hover{color:var(--cu-red);}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:2px;}
+.wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+strong{font-weight:600;}
+em{font-style:italic;}
+
+/* ---- signage type helpers ---- */
+.eyebrow{
+  font-family:var(--disp); font-weight:600; font-size:15px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint);
+  display:flex; align-items:center; gap:12px;
+}
+.eyebrow::before{content:""; width:26px; height:3px; background:var(--cu-red); flex:none;}
+.sec-title{
+  font-family:var(--disp); font-weight:700; text-transform:uppercase;
+  font-size:clamp(30px,4.6vw,44px); line-height:1.02; letter-spacing:.015em;
+  margin:8px 0 10px;
+}
+.sec-intro{max-width:70ch; color:var(--ink-soft); margin-bottom:26px;}
+section{padding:58px 0 30px;}
+section + section{border-top:1px solid var(--line);}
+
+/* ---- sticky wayfinding nav ---- */
+.nav{
+  position:sticky; top:0; z-index:60;
+  background:rgba(243,243,238,.94);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line-strong);
+}
+.nav-inner{display:flex; align-items:center; gap:8px; overflow-x:auto; padding:10px 20px; max-width:1080px; margin:0 auto; scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-mark{font-family:var(--disp); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:17px; white-space:nowrap; padding-right:10px; border-right:2px solid var(--cu-red); margin-right:4px;}
+.nav a.chip-link{
+  font-family:var(--disp); font-weight:600; font-size:15px; letter-spacing:.08em; text-transform:uppercase;
+  text-decoration:none; color:var(--ink-soft); white-space:nowrap;
+  padding:5px 11px; border:1px solid transparent; border-radius:999px;
+}
+.nav a.chip-link:hover{color:var(--ink); border-color:var(--line-strong); background:var(--panel);}
+
+/* ---- hero: junction plate ---- */
+header.hero{padding:54px 0 40px; border-bottom:1px solid var(--line-strong);
+  background:
+    linear-gradient(180deg, rgba(200,16,46,0) 0 calc(100% - 6px), var(--cu-red) calc(100% - 6px) 100%);
+}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr); gap:36px; align-items:end;}
+.hero-kicker{font-family:var(--mono); font-size:13px; letter-spacing:.08em; color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:18px;}
+.hero-kicker span::before{content:"▸ "; color:var(--cu-red);}
+h1{
+  font-family:var(--disp); font-weight:700; text-transform:uppercase;
+  font-size:clamp(52px,9vw,104px); line-height:.92; letter-spacing:.005em;
+}
+h1 .sub{display:block; color:var(--cu-red); font-size:.42em; letter-spacing:.06em; margin-top:10px; font-weight:600;}
+.hero-blurb{color:var(--ink-soft); max-width:56ch; margin-top:18px;}
+.hero-plate{
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow);
+  padding:18px 18px 14px; font-family:var(--mono); font-size:13.5px;
+}
+.hero-plate h2{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:19px; letter-spacing:.1em; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:10px;}
+.hero-plate ul{list-style:none;}
+.hero-plate li{display:flex; justify-content:space-between; gap:14px; padding:7px 0; border-bottom:1px dashed var(--line);}
+.hero-plate li:last-child{border-bottom:none;}
+.hero-plate .k{color:var(--ink-soft);}
+.hero-plate .v{font-weight:600; text-align:right;}
+
+/* ---- term + status chips ---- */
+.chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.chip{
+  font-family:var(--disp); font-weight:600; font-size:13.5px; letter-spacing:.1em; text-transform:uppercase;
+  padding:3px 10px 4px; border-radius:4px; border:1px solid; white-space:nowrap; line-height:1.35;
+}
+.chip.fall{color:var(--fall); background:var(--fall-bg); border-color:color-mix(in srgb, var(--fall) 45%, transparent);}
+.chip.winter{color:var(--winter); background:var(--winter-bg); border-color:color-mix(in srgb, var(--winter) 45%, transparent);}
+.chip.summer{color:var(--summer); background:var(--summer-bg); border-color:color-mix(in srgb, var(--summer) 45%, transparent);}
+.chip.once{color:var(--cu-red); background:var(--cu-red-soft); border-color:color-mix(in srgb, var(--cu-red) 45%, transparent);}
+.chip.gate{color:var(--gate); background:var(--gate-bg); border-color:var(--line-strong); font-family:var(--mono); font-weight:500; letter-spacing:.02em; text-transform:none; font-size:12.5px;}
+.chip.core{color:#fff; background:var(--ink); border-color:var(--ink);}
+.chip.stream{color:var(--ink); background:transparent; border-color:var(--ink-faint); border-style:dashed;}
+
+/* ---- READ FIRST hazard board ---- */
+.hazard{
+  background:var(--panel); border:1.5px solid var(--ink); border-radius:var(--radius);
+  box-shadow:var(--shadow); overflow:hidden; margin-top:6px;
+}
+.hazard-strip{
+  height:12px;
+  background:repeating-linear-gradient(-45deg, var(--cu-red) 0 14px, var(--ink) 14px 28px);
+  opacity:.9;
+}
+.hazard-body{padding:22px 24px 8px;}
+.hazard h2{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:26px; letter-spacing:.08em; margin-bottom:4px;}
+.hazard p.lede{color:var(--ink-soft); margin-bottom:18px; max-width:75ch;}
+.finding{display:grid; grid-template-columns:118px 1fr; gap:16px; padding:15px 0; border-top:1px solid var(--line); align-items:start;}
+.finding .tag{
+  font-family:var(--disp); font-weight:700; font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--cu-red); padding-top:2px;
+}
+.finding .tag.info{color:var(--winter);}
+.finding .tag.plan{color:var(--summer);}
+.finding p{color:var(--ink); max-width:80ch;}
+.finding p .m{font-family:var(--mono); font-size:.92em; font-weight:600;}
+
+/* ---- requirements table ---- */
+.req-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:8px;}
+.req-card{background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius); padding:20px 20px 14px; box-shadow:var(--shadow);}
+.req-card h3{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:.06em; margin-bottom:2px;}
+.req-card .req-sub{font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); margin-bottom:12px;}
+.req-card ul{list-style:none;}
+.req-card li{display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line); font-size:15px;}
+.req-card li:first-child{border-top:none;}
+.req-card li .cr{font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); margin-left:auto; white-space:nowrap; padding-top:2px;}
+.req-card li .m{font-family:var(--mono); font-size:13.5px; font-weight:600; white-space:nowrap; padding-top:1px;}
+.note-inline{font-size:14px; color:var(--ink-soft); border-left:3px solid var(--line-strong); padding:6px 0 6px 12px; margin:14px 0 6px;}
+
+/* ---- tunnel map ---- */
+.map-shell{background:var(--panel); border:1.5px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:26px; overflow:hidden;}
+.map-head{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:baseline; padding:16px 20px 10px; border-bottom:1px solid var(--line);}
+.map-head h3{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:22px; letter-spacing:.08em;}
+.map-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+.map-legend span{display:inline-flex; align-items:center; gap:6px;}
+.map-legend i{width:18px; height:4px; border-radius:2px; display:inline-block;}
+.map-scroll{overflow-x:auto; padding:10px 8px 16px;}
+.map-scroll svg{display:block; min-width:860px; width:100%; height:auto;}
+.map-foot{font-size:13.5px; color:var(--ink-soft); padding:0 20px 16px;}
+
+/* ---- course files ---- */
+.course{
+  background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius);
+  box-shadow:var(--shadow); margin-top:22px; overflow:hidden;
+}
+.course-head{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;
+  padding:16px 22px; border-bottom:2px solid var(--ink); background:var(--panel-soft);
+}
+.course-code{font-family:var(--mono); font-weight:600; font-size:17px; letter-spacing:.02em; background:var(--ink); color:#fff; padding:4px 10px; border-radius:5px;}
+.course-title{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:clamp(21px,2.6vw,27px); letter-spacing:.04em; margin-right:auto;}
+.course-body{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:0;}
+.course-main{padding:20px 22px 18px; border-right:1px solid var(--line);}
+.course-side{padding:20px 22px 18px; background:var(--panel-soft);}
+.course h4{font-family:var(--disp); font-weight:700; font-size:15.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin:16px 0 6px;}
+.course h4:first-child{margin-top:0;}
+.course p{font-size:15px; color:var(--ink); max-width:72ch;}
+.course p + p{margin-top:8px;}
+.gate-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px;}
+.gate-label{font-family:var(--disp); font-weight:700; font-size:13.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--gate);}
+
+/* meters */
+.meter-block{margin:6px 0 2px;}
+.meter-row{display:grid; grid-template-columns:96px 1fr 44px; align-items:center; gap:10px; padding:5px 0;}
+.meter-row .lbl{font-family:var(--disp); font-weight:600; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);}
+.meter{display:flex; gap:3px;}
+.meter i{flex:1; height:12px; border-radius:2px; background:var(--gate-bg); border:1px solid var(--line);}
+.meter i.on-ok{background:var(--ok); border-color:var(--ok);}
+.meter i.on-mid{background:var(--mid); border-color:var(--mid);}
+.meter i.on-hot{background:var(--hot); border-color:var(--hot);}
+.meter-row .val{font-family:var(--mono); font-weight:600; font-size:14px; text-align:right;}
+.meter-note{font-size:12.5px; color:var(--ink-faint); margin-top:4px;}
+
+/* assessment split bar */
+.split{margin-top:8px;}
+.split-bar{display:flex; height:22px; border-radius:5px; overflow:hidden; border:1px solid var(--line-strong);}
+.split-bar span{display:block; height:100%;}
+.s-a{background:#8FA98F;} /* assignments/labs  */
+.s-t{background:#C9A227;} /* tests/quizzes     */
+.s-f{background:#A05A6B;} /* final             */
+.s-p{background:#7E93AC;} /* participation/tut */
+.split-key{display:flex; flex-wrap:wrap; gap:4px 14px; font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:6px;}
+.split-key b{font-weight:600; color:var(--ink);}
+.split-key i{width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:5px; vertical-align:-1px;}
+.split-src{font-size:12.5px; color:var(--ink-faint); margin-top:6px;}
+
+.prof-note{font-size:14px; color:var(--ink); background:var(--gate-bg); border-left:3px solid var(--ink); border-radius:0 6px 6px 0; padding:10px 12px; margin-top:8px;}
+.prof-note b{font-weight:600;}
+.tip{font-size:14px; color:var(--ink); border:1px dashed var(--line-strong); border-radius:6px; padding:10px 12px; margin-top:10px; background:#fff;}
+.tip::before{content:"FIELD NOTE"; display:block; font-family:var(--disp); font-weight:700; font-size:12.5px; letter-spacing:.14em; color:var(--summer); margin-bottom:3px;}
+
+/* ---- small course cards (math slot, electives, birds) ---- */
+.mini-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:14px; margin-top:16px;}
+.mini{background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius-sm); padding:14px 15px 12px; box-shadow:var(--shadow);}
+.mini .mc{font-family:var(--mono); font-weight:600; font-size:13.5px;}
+.mini-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px; padding-bottom:7px; border-bottom:1px dashed var(--line);}
+.mini .ms{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); text-align:right; white-space:nowrap;}
+.mini .mt{font-family:var(--disp); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:17px; line-height:1.15; margin:2px 0 7px;}
+.mini p{font-size:13.8px; color:var(--ink-soft); line-height:1.5;}
+.mini .chips{margin-top:9px;}
+.mini .ez{font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin-top:8px;}
+
+/* ---- get-ahead option cards ---- */
+.ga-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:18px; margin-top:18px;}
+.ga{background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius); box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden;}
+.ga-head{display:flex; align-items:center; gap:10px; padding:13px 16px; border-bottom:1px solid var(--line); background:var(--panel-soft);}
+.ga-head .mc{font-family:var(--mono); font-weight:600; font-size:14.5px; background:var(--ink); color:#fff; padding:2px 8px; border-radius:4px;}
+.ga-head .mt{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:18.5px; letter-spacing:.04em; line-height:1.1;}
+.ga-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.ga p{font-size:14px; color:var(--ink); line-height:1.55;}
+.ga .row-l{font-family:var(--disp); font-weight:700; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:3px;}
+.verdict{font-family:var(--disp); font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:13.5px; padding:4px 10px; border-radius:4px; align-self:flex-start;}
+.verdict.smart{background:var(--summer-bg); color:var(--summer); border:1px solid color-mix(in srgb,var(--summer) 45%, transparent);}
+.verdict.situational{background:var(--fall-bg); color:var(--fall); border:1px solid color-mix(in srgb,var(--fall) 45%, transparent);}
+.verdict.risk{background:var(--cu-red-soft); color:var(--cu-red); border:1px solid color-mix(in srgb,var(--cu-red) 45%, transparent);}
+.ga .tradeoff{font-size:13.5px; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:9px; margin-top:auto;}
+
+/* ---- schedule builder ---- */
+.combo{background:var(--panel); border:1.5px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:24px; overflow:hidden;}
+.combo-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:15px 20px; border-bottom:2px solid var(--ink); background:var(--panel-soft);}
+.combo-head h3{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:24px; letter-spacing:.05em; margin-right:auto;}
+.combo-tag{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+.combo-cols{display:grid; grid-template-columns:1fr 1fr;}
+.term-col{padding:16px 20px 14px;}
+.term-col.fallside{background:linear-gradient(180deg,var(--fall-bg), #fff 88%); border-right:1px solid var(--line);}
+.term-col.winterside{background:linear-gradient(180deg,var(--winter-bg), #fff 88%);}
+.term-col h4{font-family:var(--disp); font-weight:700; text-transform:uppercase; font-size:17px; letter-spacing:.14em; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+.term-col.fallside h4{color:var(--fall);}
+.term-col.winterside h4{color:var(--winter);}
+.term-col h4::after{content:""; flex:1; height:2px; background:currentColor; opacity:.35;}
+.slot{display:flex; align-items:baseline; gap:9px; padding:7px 0; border-top:1px dashed var(--line); font-size:14.5px;}
+.slot:first-of-type{border-top:none;}
+.slot .m{font-family:var(--mono); font-weight:600; font-size:13px; white-space:nowrap;}
+.slot .nm{color:var(--ink-soft);}
+.slot .hv{margin-left:auto; font-family:var(--disp); font-weight:700; font-size:11.5px; letter-spacing:.1em; color:var(--cu-red); border:1px solid color-mix(in srgb,var(--cu-red) 55%, transparent); background:var(--cu-red-soft); padding:1px 7px 2px; border-radius:3px; white-space:nowrap;}
+.slot .lt{margin-left:auto; font-family:var(--disp); font-weight:700; font-size:11.5px; letter-spacing:.1em; color:var(--summer); border:1px solid color-mix(in srgb,var(--summer) 55%, transparent); background:var(--summer-bg); padding:1px 7px 2px; border-radius:3px; white-space:nowrap;}
+.combo-foot{padding:13px 20px 15px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink);}
+.combo-foot b{font-family:var(--disp); font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:13px; color:var(--ink-faint); margin-right:8px;}
+
+/* ---- footer ---- */
+footer{border-top:6px solid var(--cu-red); background:var(--ink); color:#D9DAD6; padding:44px 0 60px; margin-top:70px;}
+footer h2{font-family:var(--disp); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:26px; color:#fff; margin-bottom:12px;}
+footer p{font-size:14px; max-width:85ch; color:#C6C7C2;}
+footer p + p{margin-top:10px;}
+footer .src{font-family:var(--mono); font-size:12.5px; line-height:1.9; margin-top:18px; color:#A9AAA5;}
+footer .src b{color:#fff; font-weight:600;}
+footer a{color:#EDEDE9; text-decoration-color:#6b6c68;}
+footer a:hover{color:#fff;}
+.foot-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:34px;}
+.foot-plate{border:1px solid #43443F; border-radius:var(--radius); padding:18px 18px 14px; background:#212224;}
+.foot-plate h3{font-family:var(--disp); font-weight:700; text-transform:uppercase; letter-spacing:.1em; font-size:17px; color:#fff; margin-bottom:8px;}
+.foot-plate p{font-size:13.5px;}
+
+/* ---- responsive ---- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .course-body{grid-template-columns:1fr;}
+  .course-main{border-right:none; border-bottom:1px solid var(--line);}
+  .combo-cols{grid-template-columns:1fr;}
+  .term-col.fallside{border-right:none; border-bottom:1px solid var(--line);}
+  .foot-grid{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  .finding{grid-template-columns:1fr; gap:4px;}
+  .meter-row{grid-template-columns:76px 1fr 40px;}
+  section{padding:44px 0 24px;}
+}
+@media print{
+  .nav{display:none;}
+  body{background:#fff;}
+  .course,.combo,.ga,.mini,.req-card,.hazard,.map-shell{box-shadow:none; break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Section navigation">
+  <div class="nav-inner">
+    <span class="nav-mark">2nd Yr / BCS</span>
+    <a class="chip-link" href="#readfirst">Read First</a>
+    <a class="chip-link" href="#map">Requirements</a>
+    <a class="chip-link" href="#courses">Course Files</a>
+    <a class="chip-link" href="#electives">Elective Shelf</a>
+    <a class="chip-link" href="#getahead">Get Ahead</a>
+    <a class="chip-link" href="#builds">Schedule Builds</a>
+    <a class="chip-link" href="#birds">Bird List</a>
+    <a class="chip-link" href="#fineprint">Fine Print</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <span>Carleton University · School of Computer Science</span>
+          <span>BCS Honours · general &amp; AI-ML stream path</span>
+          <span>Peer guide · not an official document</span>
+        </div>
+        <h1>Second Year,<br>Mapped.
+          <span class="sub">The tunnel guide to Carleton's BCS core</span>
+        </h1>
+        <p class="hero-blurb">
+          Second year is where the BCS gets real: five mandatory COMP courses, a stats
+          co-requisite, and the prerequisite chains that decide what you're allowed to take
+          for the next two years. This guide pulls the official 2026–27 Calendar,
+          five-plus years of SCS course outlines, and hundreds of public student reviews
+          into one page you can actually plan from. Ratings are a synthesis of what
+          students say online — not facts, and not Carleton's opinion.
+        </p>
+      </div>
+      <aside class="hero-plate" aria-label="Second year at a glance">
+        <h2>Junction Plate · YR 2</h2>
+        <ul>
+          <li><span class="k">Core COMP due</span><span class="v">2401 · 2402 · 2404 · 2406 · 2804</span></li>
+          <li><span class="k">Stats co-req</span><span class="v">STAT 2507</span></li>
+          <li><span class="k">Math slot</span><span class="v">MATH 2000+ (or STAT 2605, AI-ML)</span></li>
+          <li><span class="k">Normal load</span><span class="v">5 courses / 2.5 cr per term</span></li>
+          <li><span class="k">Everything gates on</span><span class="v">COMP 2402 + 2804</span></li>
+          <li><span class="k">Watch out</span><span class="v">COMP 3007 = Winter only</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ READ FIRST ============================ -->
+<section id="readfirst">
+  <div class="wrap">
+    <p class="eyebrow">Before you build anything</p>
+    <h2 class="sec-title">Read First</h2>
+    <div class="hazard">
+      <div class="hazard-strip" aria-hidden="true"></div>
+      <div class="hazard-body">
+        <h2>Seven findings that shape every plan below</h2>
+        <p class="lede">These came out of checking the Undergraduate Calendar against the SCS outline
+          archive (outline.scs.carleton.ca) and student-society guidance. If you remember nothing
+          else from this page, remember these.</p>
+
+        <div class="finding">
+          <span class="tag">Chain</span>
+          <p><span class="m">COMP 2401 → COMP 2404 → COMP 3004</span> is the longest forced chain in the degree.
+          2404 needs 2401 with a C−, and 3004 needs 2404 with a C− (plus 2406). Miss the C− in 2401 in the Fall
+          and your software-engineering track slips by a full year, because each link is a hard gate.</p>
+        </div>
+        <div class="finding">
+          <span class="tag">Chain</span>
+          <p><span class="m">COMP 2402</span> is the single most load-bearing course in second year: it gates
+          COMP 3000, 3005, 3007, 3105, 3106, 3203, 3002, 3804 and more. It also has the roughest public
+          reviews of the five (very heavy, assignment-driven, strongly instructor-dependent). Protect it —
+          don't stack it against three other monsters.</p>
+        </div>
+        <div class="finding">
+          <span class="tag">Term</span>
+          <p><span class="m">COMP 3007 (Programming Paradigms) has run Winter-only in recent years</span> —
+          the outline archive shows Winter 2022, 2023, 2024, 2025 and 2026 offerings with no recent Fall run.
+          It's a required core course, and it needs <em>all five</em> second-year COMPs first. Plan your
+          third-year Winter around it.</p>
+        </div>
+        <div class="finding">
+          <span class="tag">Term</span>
+          <p><span class="m">COMP 3105 (Intro to Machine Learning) has followed a Fall pattern</span>
+          (Fall 2023, Fall 2024 outlines). If you're on the AI-ML stream, missing a Fall pushes 3105 — and
+          therefore COMP 4107 Neural Networks, which requires it — a year down the line. Verify each year on
+          Carleton Central before relying on this.</p>
+        </div>
+        <div class="finding">
+          <span class="tag info">Order</span>
+          <p><span class="m">Take STAT 2507 before (or with) COMP 2804.</span> The Carleton Computer Science
+          Society explicitly recommends this: the two overlap on probability material, and 2507 first makes
+          2804 noticeably easier. 2804 itself only needs COMP 1805 with a C−.</p>
+        </div>
+        <div class="finding">
+          <span class="tag plan">Slack</span>
+          <p><span class="m">STAT 2507 and your 2000-level MATH gate nothing in COMP.</span> No 3000-level COMP
+          course requires them (3105 needs MATH 1104, a first-year course). They're your two movable pieces:
+          pull them into a light term, or push one to third year to protect a heavy one.</p>
+        </div>
+        <div class="finding">
+          <span class="tag plan">Co-op</span>
+          <p><span class="m">Co-op starts after second year, and the bar is a Major CGPA of at least 8.00 (A−).</span>
+          Second-year grades are effectively your co-op application. If work terms matter to you, the
+          GPA-protective build below is not the coward's option — it's the strategic one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ REQUIREMENTS MAP ============================ -->
+<section id="map">
+  <div class="wrap">
+    <p class="eyebrow">What the Calendar actually demands</p>
+    <h2 class="sec-title">The Requirements Map</h2>
+    <p class="sec-intro">
+      Per the 2026–27 Undergraduate Calendar, every BCS Honours student — general or any stream —
+      completes the same 6.5-credit COMP core, which includes all five second-year courses below.
+      Streams only start to diverge at the 3000/4000 level. Here's the second-year slice, and where
+      the general path and the AI-ML stream differ.
+    </p>
+
+    <div class="req-grid">
+      <div class="req-card">
+        <h3>Mandatory · every stream</h3>
+        <p class="req-sub">Part of the 6.5-credit core counted in your Major CGPA</p>
+        <ul>
+          <li><span class="m">COMP 2401</span> Intro to Systems Programming <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 2402</span> Abstract Data Types &amp; Algorithms <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 2404</span> Intro to Software Engineering <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 2406</span> Fundamentals of Web Applications <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 2804</span> Discrete Structures II <span class="cr">0.5</span></li>
+        </ul>
+        <p class="note-inline">All five are hard prerequisites for the 3000-level core
+          (3000, 3004, 3005, 3007, 3804), so they can't all be deferred — the degree's critical path runs
+          straight through them.</p>
+      </div>
+
+      <div class="req-card">
+        <h3>Co-requisites · general BCS</h3>
+        <p class="req-sub">Not in the Major CGPA, but required — usually taken in 2nd year</p>
+        <ul>
+          <li><span class="m">STAT 2507</span> Intro to Statistical Modeling I <span class="cr">0.5</span></li>
+          <li><span class="m">MATH 2000+</span> One MATH at the 2000 level or above (MATH 2107 Linear Algebra II is the usual pick) <span class="cr">0.5</span></li>
+          <li><span class="m">MATH 1104</span> Linear Algebra I — a 1st-year requirement; catch it now if you missed it, since COMP 3105/2501/4102 and others want it <span class="cr">0.5</span></li>
+        </ul>
+      </div>
+
+      <div class="req-card">
+        <h3>AI-ML stream divergence</h3>
+        <p class="req-sub">Where the stream differs from general in years 2–3</p>
+        <ul>
+          <li><span class="m">STAT 2605</span> Probability Models can replace the 2000-level MATH slot (choose 2605 <em>or</em> a MATH 2000+) <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 3105</span> Intro to Machine Learning — stream-required, Fall pattern, prereqs are all 2nd-year courses <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 3106</span> Intro to Artificial Intelligence — stream-required <span class="cr">0.5</span></li>
+          <li><span class="m">COMP 4107</span> Neural Networks — stream-required, needs 3105 first <span class="cr">0.5</span></li>
+        </ul>
+        <p class="note-inline">STAT 2605 (Markov chains, Poisson processes) is genuinely useful prep
+          for ML — most AI-ML students take it over a second MATH. Other streams (Cybersecurity: COMP 2108;
+          UX/UI: COMP 2008 + STAT 2509; Game Dev: COMP 2501) swap in their own 2000-level extras — check
+          your stream's table in the Calendar.</p>
+      </div>
+    </div>
+
+    <div class="map-shell">
+      <div class="map-head">
+        <h3>Prerequisite Tunnel Map</h3>
+        <div class="map-legend" aria-hidden="true">
+          <span><i style="background:#33628F"></i> systems line</span>
+          <span><i style="background:#B96A1E"></i> software line</span>
+          <span><i style="background:#C8102E"></i> theory line</span>
+          <span><i style="background:#5A5C63"></i> shared gate</span>
+        </div>
+      </div>
+      <div class="map-scroll">
+        <svg viewBox="0 0 980 470" role="img" aria-label="Prerequisite diagram: COMP 1406 leads to 2401, 2402 and 2406. COMP 2401 leads to 2404, then 3004. COMP 2401 plus 2402 lead to 3000 and 3203. COMP 1805 plus 2402 lead to 3005. COMP 1805 leads to 2804, which leads to 3803 and, with 2402, to 3804. COMP 2402, 2404 and 2804 lead to 3106 and, with MATH 1104, to 3105. All five second-year courses plus 1805 lead to 3007.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A5C63"/>
+            </marker>
+          </defs>
+          <style>
+            .st{fill:#fff; stroke:#1A1B1D; stroke-width:2; rx:8;}
+            .st2{fill:#1A1B1D;}
+            .cd{font:600 13px "IBM Plex Mono", monospace; fill:#1A1B1D;}
+            .cdw{font:600 13px "IBM Plex Mono", monospace; fill:#fff;}
+            .nm{font:500 10.5px "IBM Plex Sans", sans-serif; fill:#5A5C63;}
+            .yr{font:700 12px "Barlow Condensed", sans-serif; fill:#7A7C82; letter-spacing:2px;}
+            .ln{fill:none; stroke-width:4; stroke-linecap:round; opacity:.85;}
+            .lg{fill:none; stroke:#5A5C63; stroke-width:2.5; stroke-dasharray:1 7; stroke-linecap:round;}
+          </style>
+          <!-- year bands -->
+          <text class="yr" x="18" y="26">YEAR 1 GATE</text>
+          <line x1="150" y1="20" x2="962" y2="20" stroke="#DCDCD4" stroke-width="1"/>
+          <text class="yr" x="18" y="176">YEAR 2 CORE</text>
+          <line x1="150" y1="170" x2="962" y2="170" stroke="#DCDCD4" stroke-width="1"/>
+          <text class="yr" x="18" y="356">YEAR 3 UNLOCKS</text>
+          <line x1="170" y1="350" x2="962" y2="350" stroke="#DCDCD4" stroke-width="1"/>
+
+          <!-- LINES: draw beneath stations -->
+          <!-- 1406 -> 2401 / 2402 / 2406 -->
+          <path class="ln" stroke="#33628F" d="M300,62 C300,110 220,150 220,196"/>
+          <path class="ln" stroke="#33628F" d="M300,62 C300,110 390,150 390,196"/>
+          <path class="ln" stroke="#B96A1E" d="M300,62 C300,120 640,140 668,196"/>
+          <!-- 1805 -> 2804 -->
+          <path class="ln" stroke="#C8102E" d="M840,62 L840,196"/>
+          <!-- 2401 -> 2404 -->
+          <path class="ln" stroke="#B96A1E" d="M220,240 C220,262 500,250 520,270"/>
+          <!-- 2401+2402 -> 3000 -->
+          <path class="ln" stroke="#33628F" d="M220,240 C220,300 120,330 120,376"/>
+          <path class="ln" stroke="#33628F" d="M390,240 C390,300 140,330 132,376"/>
+          <!-- 2401+2402 -> 3203 -->
+          <path class="ln" stroke="#33628F" d="M220,240 C240,310 250,330 258,376"/>
+          <path class="ln" stroke="#33628F" d="M390,240 C380,310 280,336 268,376"/>
+          <!-- 1805 + 2402 -> 3005 -->
+          <path class="ln" stroke="#33628F" d="M390,240 C400,300 398,330 400,376"/>
+          <path class="lg" d="M840,62 C930,120 560,300 412,376"/>
+          <!-- 2404(+2406) -> 3004 -->
+          <path class="ln" stroke="#B96A1E" d="M545,314 C545,340 540,350 538,376"/>
+          <path class="lg" d="M668,240 C660,300 570,340 552,376"/>
+          <!-- 2804 -> 3803, 2804+2402 -> 3804 -->
+          <path class="ln" stroke="#C8102E" d="M840,240 C840,300 900,330 900,376"/>
+          <path class="ln" stroke="#C8102E" d="M840,240 C830,300 790,330 786,376"/>
+          <path class="lg" d="M390,240 C420,330 720,340 774,376"/>
+          <!-- 2402+2404+2804 -> 3105/3106 -->
+          <path class="lg" d="M390,240 C420,320 610,350 648,382"/>
+          <path class="lg" d="M545,314 C560,340 630,360 652,386"/>
+          <path class="lg" d="M840,240 C830,320 700,350 672,382"/>
+
+          <!-- YEAR 1 stations -->
+          <rect class="st" x="230" y="26" width="140" height="36" rx="8"/>
+          <text class="cd" x="245" y="49">COMP 1406</text>
+          <rect class="st2" x="770" y="26" width="140" height="36" rx="8"/>
+          <text class="cdw" x="785" y="49">COMP 1805</text>
+
+          <!-- YEAR 2 stations -->
+          <rect class="st" x="150" y="196" width="140" height="44" rx="8"/>
+          <text class="cd" x="165" y="216">COMP 2401</text>
+          <text class="nm" x="165" y="231">systems / C</text>
+
+          <rect class="st" x="320" y="196" width="140" height="44" rx="8"/>
+          <text class="cd" x="335" y="216">COMP 2402</text>
+          <text class="nm" x="335" y="231">data structures</text>
+
+          <rect class="st" x="475" y="270" width="140" height="44" rx="8"/>
+          <text class="cd" x="490" y="290">COMP 2404</text>
+          <text class="nm" x="490" y="305">software eng / C++</text>
+
+          <rect class="st" x="598" y="196" width="140" height="44" rx="8"/>
+          <text class="cd" x="613" y="216">COMP 2406</text>
+          <text class="nm" x="613" y="231">web apps / JS</text>
+
+          <rect class="st" x="770" y="196" width="140" height="44" rx="8"/>
+          <text class="cd" x="785" y="216">COMP 2804</text>
+          <text class="nm" x="785" y="231">discrete II</text>
+
+          <!-- YEAR 3 stations -->
+          <rect class="st" x="60" y="376" width="128" height="44" rx="8"/>
+          <text class="cd" x="72" y="396">COMP 3000</text>
+          <text class="nm" x="72" y="411">operating systems</text>
+
+          <rect class="st" x="200" y="376" width="128" height="44" rx="8"/>
+          <text class="cd" x="212" y="396">COMP 3203</text>
+          <text class="nm" x="212" y="411">networks</text>
+
+          <rect class="st" x="340" y="376" width="128" height="44" rx="8"/>
+          <text class="cd" x="352" y="396">COMP 3005</text>
+          <text class="nm" x="352" y="411">databases</text>
+
+          <rect class="st" x="480" y="376" width="128" height="44" rx="8"/>
+          <text class="cd" x="492" y="396">COMP 3004</text>
+          <text class="nm" x="492" y="411">OO software eng</text>
+
+          <rect class="st" x="620" y="382" width="128" height="44" rx="8"/>
+          <text class="cd" x="632" y="402">COMP 3105/6</text>
+          <text class="nm" x="632" y="417">ML &amp; AI</text>
+
+          <rect class="st" x="760" y="376" width="88" height="44" rx="8"/>
+          <text class="cd" x="770" y="396">3804</text>
+          <text class="nm" x="770" y="411">algorithms</text>
+
+          <rect class="st" x="858" y="376" width="88" height="44" rx="8"/>
+          <text class="cd" x="868" y="396">3803</text>
+          <text class="nm" x="868" y="411">theory</text>
+        </svg>
+      </div>
+      <p class="map-foot">
+        Solid lines are hard prerequisites from the 2026–27 Calendar; dotted lines are the additional
+        co-requirements on the same course. Not shown to keep the map legible: COMP 3007 needs
+        <em>every</em> Year-2 station plus COMP 1805, and COMP 3004 also requires COMP 2406.
+        Minimum grades: C− in 2401 (for 2404, 3000, 3004, 3007, 3203), C− in 2404 (for 3004), C− in 1805
+        (for 2804, 3005, 3007).
+      </p>
+    </div>
+  </div>
+</section>
+<!-- ============================ COURSE FILES ============================ -->
+<section id="courses">
+  <div class="wrap">
+    <p class="eyebrow">The five core + the co-reqs</p>
+    <h2 class="sec-title">Course Files</h2>
+    <p class="sec-intro">
+      Difficulty and workload are rated out of 10, synthesized from public reviews on
+      Coursicle, RateMyProfessors, ratemycourses.io, Studocu and student-society material —
+      treat them as the crowd's opinion, not fact. Term availability comes from checking
+      the SCS outline archive (outline.scs.carleton.ca) across roughly 2019–2026.
+      Assessment splits are quoted from a specific recent outline and <em>will</em> change
+      with the instructor.
+    </p>
+
+    <!-- ================= COMP 2401 ================= -->
+    <article class="course" id="c2401">
+      <div class="course-head">
+        <span class="course-code">COMP 2401</span>
+        <span class="course-title">Intro to Systems Programming</span>
+        <span class="chips">
+          <span class="chip core">Core</span>
+          <span class="chip fall">Fall</span>
+          <span class="chip winter">Winter</span>
+          <span class="chip summer">Summer (recent yrs)</span>
+        </span>
+      </div>
+      <div class="course-body">
+        <div class="course-main">
+          <h4>Gate</h4>
+          <div class="gate-row"><span class="gate-label">Needs</span>
+            <span class="chip gate">COMP 1406 (C−)</span>
+          </div>
+          <h4>What it is</h4>
+          <p>Your first drop below the Java safety net: C, pointers, the stack and the heap,
+          bitwise operations, processes and threads, makefiles, and living in a Linux virtual
+          machine. The Fall 2022 outline puts it plainly — this is not a course <em>about</em>
+          learning C; C is just the vehicle for learning how programs actually run on a machine.</p>
+          <p>It's the great filter of second year. Students who've only ever had a garbage
+          collector describe the first month of pointer bugs and segfaults as the hardest
+          adjustment of the degree — and the C− minimum here is a hard gate on 2404, 3000,
+          3004, 3007 and 3203.</p>
+          <h4>Instructor weather</h4>
+          <p class="prof-note"><b>Moderately instructor-dependent.</b> Recent rotation includes
+          <b>Connor Hillen</b>, <b>Christine Laurendeau</b>, <b>Darryl Hill</b>, <b>Yanan Mao</b>,
+          <b>Mark Lanthier</b> and <b>Sana Maqsood</b> across 176+ Coursicle reviews. Hillen's
+          sections get consistent praise for engagement and forgiving "second-chance" resubmission
+          policies (Winter 2026 outline); other sections have drawn complaints about marking and
+          responsiveness. Content is standardized around the free Lanthier/Laurendeau/Nussbaum
+          course notes, so the swing is more about policies and support than material.</p>
+          <div class="tip">Set up the SCS course VM in week one and submit work-in-progress daily —
+          multiple outlines warn that code that doesn't compile can score zero, and "technical
+          issues" are explicitly not an excuse. Back up to Git early.</div>
+        </div>
+        <div class="course-side">
+          <h4>Crowd meters <span style="font-weight:400; text-transform:none; letter-spacing:0;">(review synthesis)</span></h4>
+          <div class="meter-block">
+            <div class="meter-row"><span class="lbl">Difficulty</span>
+              <span class="meter" role="img" aria-label="Difficulty 6.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">6.5</span></div>
+            <div class="meter-row"><span class="lbl">Workload</span>
+              <span class="meter" role="img" aria-label="Workload 7 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-mid"></i><i></i><i></i><i></i>
+              </span><span class="val">7</span></div>
+          </div>
+          <p class="meter-note">Conceptual shock of memory management + steady assignment drumbeat.</p>
+          <h4>Assessment shape</h4>
+          <div class="split">
+            <div class="split-bar" role="img" aria-label="Assignments 40 percent, tutorials 16, quizzes 4, midterm and final project 40">
+              <span class="s-a" style="width:40%"></span><span class="s-p" style="width:16%"></span><span class="s-t" style="width:4%"></span><span class="s-f" style="width:40%"></span>
+            </div>
+            <div class="split-key">
+              <span><i class="s-a"></i><b>40</b> assignments (4×10)</span>
+              <span><i class="s-p"></i><b>16</b> tutorials (best 8/10)</span>
+              <span><i class="s-t"></i><b>4</b> quizzes</span>
+              <span><i class="s-f"></i><b>40</b> midterm + final project</span>
+            </div>
+            <p class="split-src">Source: COMP 2401 B/D Fall 2022 outline (Hillen). Recent sections keep
+            an assignment-heavy shape; Winter 2026 adds engagement tasks and a second-chance policy.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= COMP 2402 ================= -->
+    <article class="course" id="c2402">
+      <div class="course-head">
+        <span class="course-code">COMP 2402</span>
+        <span class="course-title">Abstract Data Types &amp; Algorithms</span>
+        <span class="chips">
+          <span class="chip core">Core</span>
+          <span class="chip fall">Fall</span>
+          <span class="chip winter">Winter</span>
+          <span class="chip summer">Summer (recent yrs)</span>
+        </span>
+      </div>
+      <div class="course-body">
+        <div class="course-main">
+          <h4>Gate</h4>
+          <div class="gate-row"><span class="gate-label">Needs</span>
+            <span class="chip gate">COMP 1406 (C−)</span>
+          </div>
+          <h4>What it is</h4>
+          <p>Data structures in Java, taught from Pat Morin's free <em>Open Data Structures</em>
+          textbook: dynamic arrays, linked lists, skiplists, binary search and balanced trees,
+          heaps, hash tables, graphs — plus the amortized/expected-case analysis that goes with them.
+          This is the material every co-op interview draws from.</p>
+          <p>By review volume and tone, this is the most feared of the five. On ratemycourses.io it
+          sits at 1.3/5 easiness with "heavy" and "very heavy" workload tags, and its 109 Coursicle
+          reviews are dominated by comments about relentless, autograded assignments. It's also the
+          most load-bearing: 3000, 3005, 3007, 3105, 3106, 3203, 3002 and 3804 all sit behind it.</p>
+          <h4>Instructor weather</h4>
+          <p class="prof-note"><b>Highly instructor-dependent — the biggest swing of the five.</b>
+          The rotation is long: <b>Pat Morin</b> (the textbook's author), <b>Alexa Sharp</b>,
+          <b>Alina Shaikhet</b>, <b>Jason Hinek</b>, <b>Andrew Runka</b>, <b>Robert Collier</b>,
+          <b>Darryl Hill</b> and others. Morin- and Sharp-run terms are repeatedly described as
+          well-structured (recorded/video lectures, transparent grading); several other sections
+          draw recurring "disorganized" and "unhelpful" complaints in public reviews. Same book,
+          very different rides — check who has your section before building your term around it.</p>
+          <div class="tip">Sharp's Summer 2026 outline includes a hard rule worth knowing in any
+          section: you must pass the exam component to pass the course. Treat weekly practice as
+          non-negotiable — this course punishes catching up more than any other in the year.</div>
+        </div>
+        <div class="course-side">
+          <h4>Crowd meters <span style="font-weight:400; text-transform:none; letter-spacing:0;">(review synthesis)</span></h4>
+          <div class="meter-block">
+            <div class="meter-row"><span class="lbl">Difficulty</span>
+              <span class="meter" role="img" aria-label="Difficulty 8 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-hot"></i><i></i><i></i>
+              </span><span class="val">8</span></div>
+            <div class="meter-row"><span class="lbl">Workload</span>
+              <span class="meter" role="img" aria-label="Workload 8 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-hot"></i><i></i><i></i>
+              </span><span class="val">8</span></div>
+          </div>
+          <p class="meter-note">Lowest easiness score of the five in public course reviews.</p>
+          <h4>Assessment shape</h4>
+          <div class="split">
+            <div class="split-bar" role="img" aria-label="Checkpoints 50 percent, labs 20, engagement 12, final 18">
+              <span class="s-t" style="width:50%"></span><span class="s-a" style="width:20%"></span><span class="s-p" style="width:12%"></span><span class="s-f" style="width:18%"></span>
+            </div>
+            <div class="split-key">
+              <span><i class="s-t"></i><b>50</b> in-class checkpoints (12×4.5, bucketed)</span>
+              <span><i class="s-a"></i><b>20</b> labs</span>
+              <span><i class="s-p"></i><b>12</b> engagement</span>
+              <span><i class="s-f"></i><b>18</b> final</span>
+            </div>
+            <p class="split-src">Source: COMP 2402 A Summer 2026 outline (Sharp) — a "bucket" scheme
+            with built-in slack. Fall/Winter sections under other instructors have historically been
+            closer to assignments + midterm + final; expect variation.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= COMP 2404 ================= -->
+    <article class="course" id="c2404">
+      <div class="course-head">
+        <span class="course-code">COMP 2404</span>
+        <span class="course-title">Intro to Software Engineering</span>
+        <span class="chips">
+          <span class="chip core">Core</span>
+          <span class="chip fall">Fall</span>
+          <span class="chip winter">Winter</span>
+        </span>
+      </div>
+      <div class="course-body">
+        <div class="course-main">
+          <h4>Gate</h4>
+          <div class="gate-row"><span class="gate-label">Needs</span>
+            <span class="chip gate">COMP 2401 (C−)</span>
+          </div>
+          <h4>What it is</h4>
+          <p>Object-oriented development in C++: classes, constructors/destructors, manual memory
+          management, inheritance, polymorphism, templates, the STL, UML class diagrams and a first
+          pass at design patterns. Because it requires 2401 with a C−, most students can only take
+          it in Winter of second year — which is exactly why the default year is front-loaded.</p>
+          <p>The content is a natural continuation of 2401, so the difficulty is more "steady grind"
+          than "new paradigm shock." The Winter 2026 outline tells you the grind out loud: expect
+          <em>9–12 hours per week</em> on this course beyond lectures. You need a C− here to take
+          COMP 3004 later.</p>
+          <h4>Instructor weather</h4>
+          <p class="prof-note"><b>Low content swing, high policy swing.</b> The course was shaped by
+          <b>Christine Laurendeau</b>, whose free course textbook is still the reference, and is now
+          frequently taught by <b>Darryl Hill</b> using the same structure. Both run famously strict
+          shops: late assignments are never accepted, the lowest assignment is <em>not</em> dropped,
+          and exemptions aren't granted "even for a legitimate medical reason" (missed-test weight
+          moves to the final instead). Reviews rate the teaching well — it's the policy regime that
+          decides how stressful your term feels.</p>
+          <div class="tip">The outline's own advice is the winning strategy: upload assignment
+          progress at least daily. With a no-late, no-drop policy, a dead laptop at 11:58 pm is a
+          zero unless yesterday's upload has your back.</div>
+        </div>
+        <div class="course-side">
+          <h4>Crowd meters <span style="font-weight:400; text-transform:none; letter-spacing:0;">(review synthesis)</span></h4>
+          <div class="meter-block">
+            <div class="meter-row"><span class="lbl">Difficulty</span>
+              <span class="meter" role="img" aria-label="Difficulty 6 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">6</span></div>
+            <div class="meter-row"><span class="lbl">Workload</span>
+              <span class="meter" role="img" aria-label="Workload 7.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-mid"></i><i></i><i></i><i></i>
+              </span><span class="val">7.5</span></div>
+          </div>
+          <p class="meter-note">Outline itself budgets 9–12 hrs/week outside class.</p>
+          <h4>Assessment shape</h4>
+          <div class="split">
+            <div class="split-bar" role="img" aria-label="Participation 5, tutorials 10, assignments 25, tests 30, final 30">
+              <span class="s-p" style="width:15%"></span><span class="s-a" style="width:25%"></span><span class="s-t" style="width:30%"></span><span class="s-f" style="width:30%"></span>
+            </div>
+            <div class="split-key">
+              <span><i class="s-p"></i><b>15</b> Wooclap 5 + tutorials 10</span>
+              <span><i class="s-a"></i><b>25</b> assignments (4×6.25)</span>
+              <span><i class="s-t"></i><b>30</b> two in-class tests</span>
+              <span><i class="s-f"></i><b>30</b> final exam</span>
+            </div>
+            <p class="split-src">Source: COMP 2404 ABC Winter 2026 outline (Hill). Fall 2025 ran the
+            same structure with a single midterm variant.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= COMP 2406 ================= -->
+    <article class="course" id="c2406">
+      <div class="course-head">
+        <span class="course-code">COMP 2406</span>
+        <span class="course-title">Fundamentals of Web Applications</span>
+        <span class="chips">
+          <span class="chip core">Core</span>
+          <span class="chip fall">Fall</span>
+          <span class="chip winter">Winter</span>
+        </span>
+      </div>
+      <div class="course-body">
+        <div class="course-main">
+          <h4>Gate</h4>
+          <div class="gate-row"><span class="gate-label">Needs</span>
+            <span class="chip gate">COMP 1406 (C−)</span>
+          </div>
+          <h4>What it is</h4>
+          <p>Full-stack web fundamentals in JavaScript: HTML/CSS, client-side JS, then Node.js and
+          Express on the server, HTTP, databases from the app side, and the security and performance
+          concerns of distributed applications. It's the most directly job-relevant course of the
+          five — assignments become portfolio pieces almost by accident.</p>
+          <p>Reviews consistently peg it as the lightest of the core COMPs <em>conceptually</em>,
+          but with a catch: recent formats lean heavily on self-directed learning, and its 244
+          Coursicle reviews include plenty of frustration about "reading online resources nonstop"
+          instead of being lectured to. If you learn well from docs, it's a breather; if you need
+          lectures, it feels like teaching yourself web dev with a deadline.</p>
+          <h4>Instructor weather</h4>
+          <p class="prof-note"><b>Format-dependent more than difficulty-dependent.</b>
+          <b>Dave McKenney</b> has anchored Fall runs for years (flipped, self-paced, reading-driven);
+          <b>Louis Nel</b>'s recent Winter sections replaced the final exam entirely with five
+          biweekly in-class quizzes, best-8-of-10 tutorials, and a generous missed-work allowance
+          (Winter 2024/2025 outlines); <b>Alina Shaikhet</b> has also carried sections. Same
+          calendar course, genuinely different assessment universes by term.</p>
+          <div class="tip">No-final versions (recent Winters) shift all the pressure into the term:
+          the biweekly quiz cadence means you can't coast and cram. Pick the format that matches how
+          you actually work, not the one that sounds easier.</div>
+        </div>
+        <div class="course-side">
+          <h4>Crowd meters <span style="font-weight:400; text-transform:none; letter-spacing:0;">(review synthesis)</span></h4>
+          <div class="meter-block">
+            <div class="meter-row"><span class="lbl">Difficulty</span>
+              <span class="meter" role="img" aria-label="Difficulty 4.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">4.5</span></div>
+            <div class="meter-row"><span class="lbl">Workload</span>
+              <span class="meter" role="img" aria-label="Workload 5.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">5.5</span></div>
+          </div>
+          <p class="meter-note">Lightest core COMP on average — but self-directed formats shift work onto you.</p>
+          <h4>Assessment shape</h4>
+          <p style="font-size:14px; margin-top:6px;">Too format-dependent for one honest bar. Two recent shapes:</p>
+          <p style="font-size:14px; margin-top:8px;"><b>Winter 2025 (Nel):</b> five in-class quizzes
+          (no final exam), assignments, tutorials counted best 8 of 10, with an explicit allowance to
+          miss 2 tutorials, 1 assignment and 1 quiz penalty-free.</p>
+          <p style="font-size:14px; margin-top:8px;"><b>Fall pattern (McKenney):</b> flipped and
+          reading-driven, assignment-anchored with conventional testing; specs posted far ahead, and
+          illness historically did not excuse assignments.</p>
+          <p class="split-src">Sources: COMP 2406 A Winter 2025 outline (Nel); Fall 2019/2021/2024
+          outlines (McKenney).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= COMP 2804 ================= -->
+    <article class="course" id="c2804">
+      <div class="course-head">
+        <span class="course-code">COMP 2804</span>
+        <span class="course-title">Discrete Structures II</span>
+        <span class="chips">
+          <span class="chip core">Core</span>
+          <span class="chip fall">Fall</span>
+          <span class="chip winter">Winter</span>
+        </span>
+      </div>
+      <div class="course-body">
+        <div class="course-main">
+          <h4>Gate</h4>
+          <div class="gate-row"><span class="gate-label">Needs</span>
+            <span class="chip gate">COMP 1805 (C−)</span>
+          </div>
+          <h4>What it is</h4>
+          <p>Counting and discrete probability: permutations and combinations, inclusion–exclusion,
+          recurrence relations, random variables, expectation, and randomized algorithms — taught
+          from the free Morin/Smid textbook written at Carleton for this exact course. It's pure
+          math on paper; there is no programming.</p>
+          <p>The crowd verdict: hard to <em>think</em>, light to <em>carry</em>. Weekly hours are
+          modest (one detailed review logged ~6 hrs/week for an A+), but assignment problems are
+          routinely described as a level above anything shown in lecture, and probability intuition
+          fails people on exams in ways C code never does. This is the gate to the entire theory
+          line — 3803, 3804, 3105, 3106, 2108, 3400, 4114 and 4801 all want it.</p>
+          <h4>Instructor weather</h4>
+          <p class="prof-note"><b>Strongly instructor-dependent in style, not syllabus.</b> The rotation is a
+          who's-who of Carleton's algorithms group: <b>Michiel Smid</b> (dry but crystal-clear; hard
+          assignments, friendlier multiple-choice exams — students camp in TA hours), <b>Pat Morin</b>
+          (YouTube-recorded lectures; posts past exams and has famously reused them nearly verbatim on
+          finals), <b>Prosenjit "Jit" Bose</b> (beloved lecturer; his version ran best-2-of-3 tests +
+          best-3-of-4 assignments with <em>no final</em>), plus <b>Darryl Hill</b>, <b>Matthew Holden</b>,
+          <b>Svetlana Obraztsova</b>, <b>Jörg-Rüdiger Sack</b> and <b>Anil Maheshwari</b>. Grading
+          machinery varies more here than in any other core course.</p>
+          <div class="tip">The CCSS recommends STAT 2507 before 2804 because the probability material
+          overlaps. Also: the past exams floating around aren't just practice — under some
+          instructors they've effectively been the exam. Do every one you can find.</div>
+        </div>
+        <div class="course-side">
+          <h4>Crowd meters <span style="font-weight:400; text-transform:none; letter-spacing:0;">(review synthesis)</span></h4>
+          <div class="meter-block">
+            <div class="meter-row"><span class="lbl">Difficulty</span>
+              <span class="meter" role="img" aria-label="Difficulty 7.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i class="on-mid"></i><i class="on-mid"></i><i></i><i></i><i></i>
+              </span><span class="val">7.5</span></div>
+            <div class="meter-row"><span class="lbl">Workload</span>
+              <span class="meter" role="img" aria-label="Workload 5.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-mid"></i><i></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">5.5</span></div>
+          </div>
+          <p class="meter-note">Concept-hard, hour-light. The inverse of 2404.</p>
+          <h4>Assessment shape</h4>
+          <p style="font-size:14px; margin-top:6px;">Varies sharply by instructor — three documented shapes:</p>
+          <p style="font-size:14px; margin-top:8px;"><b>Smid-style:</b> written assignments + two tests
+          + final, exams largely multiple choice.</p>
+          <p style="font-size:14px; margin-top:8px;"><b>Morin-style:</b> assignments + exams built from
+          the public past-exam bank.</p>
+          <p style="font-size:14px; margin-top:8px;"><b>Bose-style:</b> best 2 of 3 tests + best 3 of 4
+          assignments, no final exam.</p>
+          <p class="split-src">Sources: Coursicle/RMP review corpus for COMP 2804 (73+ reviews) and
+          instructor course pages.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= STAT 2507 ================= -->
+    <article class="course" id="c2507">
+      <div class="course-head">
+        <span class="course-code">STAT 2507</span>
+        <span class="course-title">Intro to Statistical Modeling I</span>
+        <span class="chips">
+          <span class="chip core">Required co-req</span>
+          <span class="chip fall">Fall</span>
+          <span class="chip winter">Winter</span>
+          <span class="chip summer">Summer</span>
+        </span>
+      </div>
+      <div class="course-body">
+        <div class="course-main">
+          <h4>Gate</h4>
+          <div class="gate-row"><span class="gate-label">Needs</span>
+            <span class="chip gate">Ontario 4U math or equivalent</span>
+          </div>
+          <h4>What it is</h4>
+          <p>Service statistics: descriptive stats, basic probability, distributions, confidence
+          intervals, hypothesis testing, a taste of regression, with software-based labs. It runs
+          in every term with many sections and no COMP prerequisites, which makes it the most
+          flexible required course you have.</p>
+          <p>Reviews land mid-pack — easiness around 2.7/5 but usefulness 4.3/5 on ratemycourses.io.
+          It's not free marks, but it's the most predictable workload in your year, and the overlap
+          with 2804's probability unit is a genuine two-for-one if you sequence them right.</p>
+          <h4>Instructor weather</h4>
+          <p class="prof-note"><b>Mildly instructor-dependent.</b> As a large multi-section Math &amp;
+          Stats service course, section quality varies term to term more than year to year. The
+          material is standard enough that good tutorial attendance covers most gaps.</p>
+          <div class="tip">Three placements, all defensible: Fall of second year (CCSS-endorsed —
+          balances the term and preps 2804), first year (frees a slot later), or pushed to third year
+          (it gates nothing in COMP). Just don't take it <em>after</em> 2804 and waste the overlap.</div>
+        </div>
+        <div class="course-side">
+          <h4>Crowd meters <span style="font-weight:400; text-transform:none; letter-spacing:0;">(review synthesis)</span></h4>
+          <div class="meter-block">
+            <div class="meter-row"><span class="lbl">Difficulty</span>
+              <span class="meter" role="img" aria-label="Difficulty 4 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">4</span></div>
+            <div class="meter-row"><span class="lbl">Workload</span>
+              <span class="meter" role="img" aria-label="Workload 4.5 out of 10">
+                <i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i class="on-ok"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span><span class="val">4.5</span></div>
+          </div>
+          <p class="meter-note">Steady labs-and-tests rhythm; few surprises.</p>
+          <h4>Assessment shape</h4>
+          <p style="font-size:14px; margin-top:6px;">Typical sections run software/lab assignments +
+          term test(s) + final; exact weights vary by section and aren't standardized enough to chart
+          honestly. Check your section's outline in week one.</p>
+        </div>
+      </div>
+    </article>
+
+    <h3 style="font-family:var(--disp); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:22px; margin-top:34px;">The math slot — pick one</h3>
+    <p style="color:var(--ink-soft); font-size:15px; max-width:75ch; margin-top:4px;">General BCS needs 0.5 credit of MATH at the 2000 level or above; the AI-ML stream may use STAT 2605 instead. These are the two picks nearly everyone lands on.</p>
+    <div class="mini-grid">
+      <div class="mini">
+        <span class="mc">MATH 2107</span>
+        <div class="mt">Linear Algebra II</div>
+        <p>Vector spaces, eigenvalues/eigenvectors, diagonalization, orthogonality. The default choice
+        for general-stream students — offered Fall, Winter and usually Summer with several sections.
+        Directly useful groundwork for graphics, vision and ML electives later.</p>
+        <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter</span><span class="chip summer">Summer</span><span class="chip gate">MATH 1104</span></div>
+        <p class="ez">Crowd read: difficulty ≈6, workload ≈5 — proof-flavoured but well-trodden.</p>
+      </div>
+      <div class="mini">
+        <span class="mc">STAT 2605</span>
+        <div class="mt">Probability Models</div>
+        <p>Random variables done properly, plus Markov chains and Poisson processes — a BCS-restricted
+        course that reads like "the math under 3105." AI-ML stream students can count it in place of
+        the MATH 2000+ slot; historically offered in both Fall and Winter terms.</p>
+        <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter</span><span class="chip gate">MATH 1007</span><span class="chip gate">MATH 1104</span><span class="chip stream">AI-ML slot</span></div>
+        <p class="ez">Crowd read: difficulty ≈6, workload ≈5 — heavier math than 2507, lighter than 2107's proofs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================ ELECTIVE SHELF ============================ -->
+<section id="electives">
+  <div class="wrap">
+    <p class="eyebrow">The other half of your timetable</p>
+    <h2 class="sec-title">The Elective Shelf</h2>
+    <p class="sec-intro">
+      Second year still leaves 3–4 elective slots across the two terms. Before choosing anything,
+      know the three rules that quietly disqualify courses — then browse the bird list at the
+      bottom of this page for specific picks.
+    </p>
+    <div class="req-grid">
+      <div class="req-card">
+        <h3>Rule 1 · Breadth vs Free</h3>
+        <p class="req-sub">From the B.C.S. course categories, 2026–27 Calendar</p>
+        <p style="font-size:14.5px;"><strong>Breadth electives</strong> (you need 5.0 credits of them) are
+        courses from Arts &amp; Social Sciences, Public &amp; Global Affairs, Sprott Business, or Science —
+        <em>excluding</em> anything in COMP, CSEC, DATA, MATH, STAT, all of Engineering &amp; Design, and
+        the prohibited list. <strong>Free electives</strong> (4.0 credits, general stream) can be nearly
+        anything, including extra COMP/MATH/STAT. If a course you love is CS-adjacent, it probably
+        burns a free slot, not a breadth one — check before you count it.</p>
+      </div>
+      <div class="req-card">
+        <h3>Rule 2 · The 7.0 cap</h3>
+        <p class="req-sub">SCS "Courses and Registration" page</p>
+        <p style="font-size:14.5px;">At most <strong>7.0 credits below the 2000 level</strong> can count toward
+        your 20.0-credit degree. First year already spends ~2.5 of those on required 1000-level courses,
+        so an all-1000-level bird-course diet will eventually hit the ceiling and produce credits that
+        count for nothing. Mix in 2000-level electives early — many good birds have 2000-level sequels
+        (FILM 2001, PHIL 2003, PHYS 2903) that dodge the cap entirely.</p>
+      </div>
+      <div class="req-card">
+        <h3>Rule 3 · The prohibited list</h3>
+        <p class="req-sub">Cannot be used for credit in the BCS — at all</p>
+        <p style="font-size:14.5px;">Notables: <span style="font-family:var(--mono); font-size:13px;">BUSI 1401,
+        BUSI 2401, BUSI 2402, BUSI 3400, CGSC 1005, COMP 1001, ECON/MATH 1401 &amp; 1402, MATH 1009,
+        MATH 1119</span>, every 0000-level course, and (with a few listed exceptions) everything in
+        BIT, IMD, IRM, MPAD, NET, OSS, PLT and ITEC. Anything cross-listed with a prohibited course is
+        also out. These look like easy credits on Carleton Central; they are worth exactly zero to your
+        degree. Check the Calendar's list before registering, especially for business-tech courses.</p>
+      </div>
+    </div>
+    <p class="note-inline" style="max-width:85ch;">Two strategy notes from the Carleton Computer Science
+    Society: (1) electives can quietly complete a <strong>minor</strong> — BCS students may add up to two
+    program elements (stream + minor, or two minors) with no extra credits needed; (2) some electives run
+    <strong>online or "unscheduled"</strong> in summer — worth saving for co-op work terms, when an
+    evening-friendly course keeps your degree moving while you're employed full-time.</p>
+  </div>
+</section>
+
+<!-- ============================ GET AHEAD ============================ -->
+<section id="getahead">
+  <div class="wrap">
+    <p class="eyebrow">The priority section</p>
+    <h2 class="sec-title">Get Ahead: What a Strong 2nd Year Can Legally Take</h2>
+    <p class="sec-intro">
+      Every card below is a 3000- or 4000-level COMP course whose <em>entire</em> published
+      prerequisite list can be cleared by the end of a normal second-year Fall (or, for a few,
+      by second-year Fall registration if you did a course early). Gates are quoted from the
+      2026–27 Calendar. Three honest caveats apply to all of them: your <strong>time ticket</strong>
+      opens later than upperyears', so popular sections may be full; SCS <strong>enforces
+      prerequisites</strong> and can deregister you if a gate isn't actually met; and every one of
+      these displaces an elective, which means a heavier, riskier term. Verdicts are about the
+      typical student — you know your own margins.
+    </p>
+
+    <div class="ga-grid">
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3005</span><span class="mt">Database Management Systems</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 1805 (C−)</span><span class="chip gate">COMP 2402</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter</span></div>
+          </div>
+          <p>The classic accelerator: pass 2402 in the Fall and you're eligible in Winter of second
+          year. SQL, ER modelling, normalization, indexing — universally useful, and confirmed
+          running both terms with multiple sections (Fall 2024, Winter 2025 outlines). Unlocks
+          COMP 4003 and 4111 downstream and pairs toward COMP 4701.</p>
+          <span class="verdict smart">Smart accelerator</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> recent Winter runs (Liu) were midterm/final-heavy
+          with e-proctoring and a strict no-self-declaration policy — a real exam-weight course landing in
+          the same term as 2404. Crowd read: difficulty ≈5.5, workload ≈5.5.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3000</span><span class="mt">Operating Systems</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2401 (C−)</span><span class="chip gate">COMP 2402</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter (most yrs)</span></div>
+          </div>
+          <p>Kernel modules, processes, memory — Linux from the inside, long anchored by Anil
+          Somayaji's Fall runs (outline archive shows offerings nearly every year since 2010, with
+          Winter runs in several years). One of the best-reviewed cores at Carleton (≈4.5/5 overall
+          in course reviews). Unlocks COMP 4108 (with 2108) and COMP 4000 (with 3203).</p>
+          <span class="verdict smart">Smart accelerator</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> only smart if your 2401 C skills are genuinely
+          solid — the outlines say so explicitly. Crowd read: difficulty ≈7, workload ≈7.5. Taking it in
+          Winter alongside 2404 means two heavy C/C++ courses at once.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3803</span><span class="mt">Intro to Theory of Computation</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2804</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter</span></div>
+          </div>
+          <p>Automata, formal languages, computability — the cleanest single-gate unlock in the
+          catalogue. Finish 2804 in the Fall, take 3803 in the Winter. Frequently taught by Michiel
+          Smid (Fall 2024, Fall 2025 outlines) with full past-exam banks and recorded lectures
+          available. Required for the Algorithms stream; strong prep for 3804.</p>
+          <span class="verdict smart">Smart accelerator</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> pure proof-based math; if 2804 bruised you,
+          this is more of the same flavour. Crowd read: difficulty ≈7, workload ≈5 — light hours,
+          heavy thinking.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3203</span><span class="mt">Principles of Computer Networks</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2401 (C−)</span><span class="chip gate">COMP 2402</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter (varies)</span></div>
+          </div>
+          <p>Protocol stacks, routing, congestion control. Same Winter-of-second-year eligibility
+          as 3000, and a required course for the Cybersecurity stream. Unlocks COMP 4203 (Wireless
+          &amp; Security) and, with 3000, COMP 4000 (Distributed OS).</p>
+          <span class="verdict situational">Situational</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> genuinely useful, but it hard-unlocks less than
+          3005/3000 unless you're heading for security or distributed systems. Crowd read: difficulty
+          ≈5.5, workload ≈5.5. Offering term shifts between years — confirm on Central.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3106</span><span class="mt">Intro to Artificial Intelligence</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2402</span><span class="chip gate">COMP 2404</span><span class="chip gate">COMP 2804</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Some yrs</span></div>
+          </div>
+          <p>Search, adversarial games, knowledge representation, a taste of RL. The gate needs
+          2404 — so this only works in second year if you cleared 2401 early (summer/first year)
+          and took 2404 in the Fall. For AI-ML stream students who managed that, it's a
+          stream-required course banked a year early, and half the gate to COMP 4116.</p>
+          <span class="verdict situational">Situational</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> the sequencing contortion is real; for most
+          students this is a natural Year-3 Fall course instead. Crowd read: difficulty ≈6,
+          workload ≈6.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3804</span><span class="mt">Design &amp; Analysis of Algorithms I</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2402</span><span class="chip gate">COMP 2804</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall</span><span class="chip winter">Winter</span></div>
+          </div>
+          <p>Divide &amp; conquer, dynamic programming, graph algorithms, NP-completeness. Technically
+          eligible the Winter after 2402 + 2804 — but this is the course reviews call the
+          <em>"honours killer."</em> One recent instructor's midterm averaged around 40% by his own
+          account; Smid's Winter 2023 scheme was 4 assignments 25% / midterm 25% / final 50%.</p>
+          <span class="verdict risk">Overload risk</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> unlocking 4804/4202 a year early rarely pays
+          for the GPA hit of rushing it. Most students are better served letting 3803 or an extra term
+          of math maturity land first. Crowd read: difficulty ≈8.5, workload ≈7.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 3008</span><span class="mt">Software Structures for User Interfaces</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2404</span><span class="chip gate">COMP 2406</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall (typically)</span></div>
+          </div>
+          <p>Front-end architecture and reactive UI patterns — required in the UX/UI and Cybersecurity
+          streams and a popular free-choice COMP elsewhere. Because it needs 2404, it's only a true
+          "get-ahead" if you finished 2401 early enough to do 2404 in Fall of second year.</p>
+          <span class="verdict situational">Situational</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> project-heavy in a term that's already
+          project-heavy. Natural home is Year-3 Fall for most sequences. Crowd read: difficulty ≈5,
+          workload ≈6.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 2108</span><span class="mt">Applied Cryptography &amp; Authentication</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 1406 (C−)</span><span class="chip gate">COMP 2804</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip fall">Fall (recent yrs)</span></div>
+          </div>
+          <p>Ciphers, hashes, authentication protocols, key establishment — taught recently by David
+          Barrera. Not a 3000-level, but strategically sharp: it can fill the general stream's
+          "0.5 credit in COMP at the 2000-level or above" requirement, it's required for the
+          Cybersecurity stream, and it's half the gate (with 3000) to COMP 4108.</p>
+          <span class="verdict smart">Smart accelerator</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> needs 2804 first, and recent runs have been
+          Fall — so realistically this lands in Year-3 Fall unless you took 2804 early. Crowd read:
+          difficulty ≈6, workload ≈5.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 2109</span><span class="mt">Intro to Security &amp; Privacy</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 1406 (C−)</span><span class="chip gate">COMP 2401 (C−)</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip winter">Winter (typically)</span></div>
+          </div>
+          <p>A survey tour of the security landscape — cybercrime, privacy, surveillance, ethics,
+          blockchain — with the lightest gate on this list: just 1406 and 2401. Immediately
+          available in Winter of second year, and another valid filler for the COMP-2000+
+          requirement slot.</p>
+          <span class="verdict smart">Smart accelerator</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> breadth over depth; it unlocks nothing by
+          itself in the BCS. Take it for interest and requirement-filling, not for chain progress.
+          Crowd read: difficulty ≈4.5, workload ≈4.5.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 4114</span><span class="mt">Quantum Computing &amp; Information</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2804 — that's it</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip once">Check yearly — not guaranteed every term</span></div>
+          </div>
+          <p>The most surprising line in the whole Calendar: a 4000-level course whose only listed
+          prerequisite is COMP 2804. Qubits, quantum gates, basic quantum algorithms, quantum crypto.
+          Every 4000-level COMP you bank counts toward the 2.0-credit 4000-level requirement.</p>
+          <span class="verdict situational">Situational</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> the math (linear algebra over complex vectors)
+          assumes more comfort than the gate implies — MATH 2107 first is strongly wise — and
+          4000-level seats often fill with upper-years before your time ticket opens. Crowd read:
+          difficulty ≈7, workload ≈5.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 4801</span><span class="mt">Algorithms for Data Mining, Web &amp; Social Networks</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2804 with B+</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip once">Check yearly</span></div>
+          </div>
+          <p>Streaming, hashing, clustering, link analysis — modern data-scale algorithms with a
+          single but sharp gate: a B+ or better in 2804. If you crushed 2804 in the Fall, the
+          Calendar says you may sit in a 4000-level algorithms course in Winter of second year.</p>
+          <span class="verdict risk">Overload risk</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> the B+ gate exists because the course assumes
+          real probabilistic maturity; it's pitched at students who've also seen 3804-style analysis.
+          Legal ≠ comfortable. Crowd read: difficulty ≈8, workload ≈6.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 4102</span><span class="mt">Computer Vision</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2404</span><span class="chip gate">MATH 1104</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip winter">Winter (typically)</span></div>
+          </div>
+          <p>Camera models, features, stereo, structure-from-motion. Another 4000-level with a
+          startlingly low formal gate — 2404 plus first-year linear algebra. For a student who did
+          2401 early and 2404 in the Fall, this is technically open in Winter of second year.</p>
+          <span class="verdict situational">Situational</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> the informal gate is heavier than the formal
+          one — matrix fluency and numerical programming maturity carry it. A cool flex for the right
+          student; a rough ride without MATH 2107-level comfort. Crowd read: difficulty ≈7, workload ≈7.</p>
+        </div>
+      </article>
+
+      <article class="ga">
+        <div class="ga-head"><span class="mc">COMP 4010</span><span class="mt">Intro to Reinforcement Learning</span></div>
+        <div class="ga-body">
+          <div>
+            <div class="row-l">Gate</div>
+            <div class="chips"><span class="chip gate">COMP 2402</span><span class="chip gate">COMP 2404</span><span class="chip gate">MATH 1007</span><span class="chip gate">MATH 1104</span><span class="chip gate">STAT 2507</span></div>
+          </div>
+          <div>
+            <div class="row-l">Offered</div>
+            <div class="chips"><span class="chip once">Check yearly</span></div>
+          </div>
+          <p>MDPs, temporal-difference learning, policy gradients, deep RL — a 4000-level AI course
+          whose gate is entirely first- and second-year courses. AI-ML stream students who
+          front-loaded 2404 and 2507 can, on paper, take it before ever touching 3105.</p>
+          <span class="verdict situational">Situational</span>
+          <p class="tradeoff"><strong>Trade-off:</strong> "on paper" is doing heavy lifting — most of
+          the cohort will have 3105/3106 behind them, and the pace assumes it. Better as an early
+          Year-3 course than a Year-2 stunt. Crowd read: difficulty ≈7.5, workload ≈7.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="note-inline" style="max-width:88ch; margin-top:22px;">
+      <strong>The honest summary:</strong> the two accelerations that consistently pay off are
+      <span style="font-family:var(--mono); font-size:13.5px;">COMP 3005</span> and
+      <span style="font-family:var(--mono); font-size:13.5px;">COMP 3803</span> in Winter of second
+      year (single clean gates, both-term availability, moderate load), with
+      <span style="font-family:var(--mono); font-size:13.5px;">COMP 3000</span> close behind for
+      confident C programmers. The 4000-level entries are real loopholes in the prerequisite graph —
+      fun to know, occasionally brilliant, usually a worse trade than one more elective and a higher
+      Major CGPA at co-op application time.
+    </p>
+  </div>
+</section>
+<!-- ============================ SCHEDULE BUILDS ============================ -->
+<section id="builds">
+  <div class="wrap">
+    <p class="eyebrow">Five ways to lay the year out</p>
+    <h2 class="sec-title">The Schedule Builder</h2>
+    <p class="sec-intro">
+      All builds assume a standard first year is done (COMP 1405/1406/1805, MATH 1007/1104, plus
+      electives) and a normal full-time load of five courses (2.5 credits) per term, Fall + Winter.
+      <span style="color:var(--cu-red); font-family:var(--disp); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13.5px;">Heavy</span>
+      marks courses the review corpus consistently calls demanding. Swap any "Breadth" slot for a
+      free elective as your audit requires — the shape is what matters.
+    </p>
+
+    <!-- BUILD 1 -->
+    <article class="combo">
+      <div class="combo-head">
+        <h3>01 · The Standard Front-Load</h3>
+        <span class="combo-tag">what the default audit produces</span>
+      </div>
+      <div class="combo-cols">
+        <div class="term-col fallside">
+          <h4>Fall</h4>
+          <div class="slot"><span class="m">COMP 2401</span><span class="nm">Systems Programming</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2402</span><span class="nm">Data Structures</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2406</span><span class="nm">Web Applications</span></div>
+          <div class="slot"><span class="m">COMP 2804</span><span class="nm">Discrete II</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+        <div class="term-col winterside">
+          <h4>Winter</h4>
+          <div class="slot"><span class="m">COMP 2404</span><span class="nm">Software Engineering (C++)</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">STAT 2507</span><span class="nm">Statistical Modeling I</span></div>
+          <div class="slot"><span class="m">MATH 2107</span><span class="nm">Linear Algebra II</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+      </div>
+      <div class="combo-foot"><b>Trade-off</b> Four core COMPs in one Fall is the hardest single term
+      on this page — the CCSS builds an entire article around avoiding it. In exchange, Winter is
+      genuinely gentle and every 3000-level gate (including Winter-only 3007) is clear by third-year
+      Fall. Pick this only if your first year went smoothly and you like ripping bandages off.</div>
+    </article>
+
+    <!-- BUILD 2 -->
+    <article class="combo">
+      <div class="combo-head">
+        <h3>02 · The Balanced Default</h3>
+        <span class="combo-tag">the CCSS-aligned recommendation — start here</span>
+      </div>
+      <div class="combo-cols">
+        <div class="term-col fallside">
+          <h4>Fall</h4>
+          <div class="slot"><span class="m">COMP 2401</span><span class="nm">Systems Programming</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2402</span><span class="nm">Data Structures</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2804</span><span class="nm">Discrete II</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">STAT 2507</span><span class="nm">Stats — overlaps 2804</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+        <div class="term-col winterside">
+          <h4>Winter</h4>
+          <div class="slot"><span class="m">COMP 2404</span><span class="nm">Software Engineering (C++)</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2406</span><span class="nm">Web Applications</span></div>
+          <div class="slot"><span class="m">MATH 2107</span><span class="nm">or STAT 2605 (AI-ML slot)</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+      </div>
+      <div class="combo-foot"><b>Trade-off</b> Three heavies plus a steady stats course each way, and
+      STAT 2507 lands beside 2804 so the probability overlap actually helps. 2406 moves to Winter,
+      where its lighter profile balances 2404. You still clear every Year-3 gate on time. The only
+      cost: no early 3000-levels. For most people, this is the correct answer.</div>
+    </article>
+
+    <!-- BUILD 3 -->
+    <article class="combo">
+      <div class="combo-head">
+        <h3>03 · The GPA Shield</h3>
+        <span class="combo-tag">lighter build — co-op applicants, athletes, anyone rebuilding after Y1</span>
+      </div>
+      <div class="combo-cols">
+        <div class="term-col fallside">
+          <h4>Fall</h4>
+          <div class="slot"><span class="m">COMP 2401</span><span class="nm">Systems Programming</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2402</span><span class="nm">Data Structures</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">STAT 2507</span><span class="nm">Statistical Modeling I</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">low-stakes elective</span><span class="lt">Buffer</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">low-stakes elective</span><span class="lt">Buffer</span></div>
+        </div>
+        <div class="term-col winterside">
+          <h4>Winter</h4>
+          <div class="slot"><span class="m">COMP 2404</span><span class="nm">Software Engineering (C++)</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2804</span><span class="nm">Discrete II</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2406</span><span class="nm">Web Applications</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">low-stakes elective</span><span class="lt">Buffer</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">low-stakes elective</span><span class="lt">Buffer</span></div>
+        </div>
+      </div>
+      <div class="combo-foot"><b>Trade-off</b> Never more than two heavies at once — the maximum-protection
+      layout for the co-op bar (Major CGPA ≥ 8.00, assessed on exactly these courses). Costs: the
+      2000-level MATH is deferred to third year (legal — it gates nothing), and because 2804 lands in
+      Winter, the theory line (3803/3804) and 3105/3106 can't start until Year 3. Slower, safer, and
+      often the higher-earning path once co-op is factored in.</div>
+    </article>
+
+    <!-- BUILD 4 -->
+    <article class="combo">
+      <div class="combo-head">
+        <h3>04 · The Accelerator</h3>
+        <span class="combo-tag">pulls two third-year courses into second year</span>
+      </div>
+      <div class="combo-cols">
+        <div class="term-col fallside">
+          <h4>Fall</h4>
+          <div class="slot"><span class="m">COMP 2401</span><span class="nm">Systems Programming</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2402</span><span class="nm">Data Structures</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2406</span><span class="nm">Web Applications</span></div>
+          <div class="slot"><span class="m">COMP 2804</span><span class="nm">Discrete II</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">STAT 2507</span><span class="nm">Statistical Modeling I</span></div>
+        </div>
+        <div class="term-col winterside">
+          <h4>Winter</h4>
+          <div class="slot"><span class="m">COMP 2404</span><span class="nm">Software Engineering (C++)</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 3005</span><span class="nm">Databases — gate: 1805 + 2402 ✓</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 3803</span><span class="nm">Theory of Computation — gate: 2804 ✓</span></div>
+          <div class="slot"><span class="m">MATH 2107</span><span class="nm">Linear Algebra II</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">pressure-valve elective</span><span class="lt">Buffer</span></div>
+        </div>
+      </div>
+      <div class="combo-foot"><b>Trade-off</b> Five graded-for-real courses in Fall with zero elective
+      cushion, then a Winter carrying two third-year courses. The prize is real: by April you've
+      banked 3005 and 3803, freeing Year-3 terms for 3105 (Fall-pattern) and 3007 (Winter-only) without
+      congestion — and your co-op study/work sequencing gets dramatically easier. Only for students who
+      finished first year strong and know their study systems work. If Fall wobbles, drop the Winter
+      3000s back to breadths without penalty.</div>
+    </article>
+
+    <!-- BUILD 5 -->
+    <article class="combo">
+      <div class="combo-head">
+        <h3>05a · The Theory Split</h3>
+        <span class="combo-tag">math-forward — algorithms / AI-ML trajectory</span>
+      </div>
+      <div class="combo-cols">
+        <div class="term-col fallside">
+          <h4>Fall</h4>
+          <div class="slot"><span class="m">COMP 2401</span><span class="nm">Systems Programming</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2402</span><span class="nm">Data Structures</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2804</span><span class="nm">Discrete II</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">MATH 2107</span><span class="nm">Linear Algebra II</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+        <div class="term-col winterside">
+          <h4>Winter</h4>
+          <div class="slot"><span class="m">COMP 2404</span><span class="nm">Software Engineering (C++)</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2406</span><span class="nm">Web Applications</span></div>
+          <div class="slot"><span class="m">COMP 3803</span><span class="nm">Theory of Computation — gate: 2804 ✓</span></div>
+          <div class="slot"><span class="m">STAT 2507</span><span class="nm">Statistical Modeling I</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+      </div>
+      <div class="combo-foot"><b>Trade-off</b> Doubles the math muscle early — 2804 + 2107 in Fall,
+      3803 in Winter — which is exactly the prep 3804 punishes people for skipping. AI-ML students:
+      swap MATH 2107 for STAT 2605 and this becomes the cleanest runway to 3105 in Year-3 Fall.
+      Cost: Fall stacks all three "thinking-hard" courses at once; the 2507↔2804 overlap bonus is
+      lost (they land in opposite terms).</div>
+    </article>
+
+    <article class="combo">
+      <div class="combo-head">
+        <h3>05b · The Systems Split</h3>
+        <span class="combo-tag">build-things-forward — OS / security / infra trajectory</span>
+      </div>
+      <div class="combo-cols">
+        <div class="term-col fallside">
+          <h4>Fall</h4>
+          <div class="slot"><span class="m">COMP 2401</span><span class="nm">Systems Programming</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2402</span><span class="nm">Data Structures</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2406</span><span class="nm">Web Applications</span></div>
+          <div class="slot"><span class="m">STAT 2507</span><span class="nm">Statistical Modeling I</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+        <div class="term-col winterside">
+          <h4>Winter</h4>
+          <div class="slot"><span class="m">COMP 2404</span><span class="nm">Software Engineering (C++)</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 3000</span><span class="nm">Operating Systems — gate: 2401 + 2402 ✓</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">COMP 2804</span><span class="nm">Discrete II</span><span class="hv">Heavy</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+          <div class="slot"><span class="m">BREADTH</span><span class="nm">elective of choice</span><span class="lt">Buffer</span></div>
+        </div>
+      </div>
+      <div class="combo-foot"><b>Trade-off</b> Rides the C momentum: 2401 → straight into 2404 + 3000
+      while the pointers are still warm — the exact pairing systems-minded students rave about, and a
+      head start on 4108/4000 gates. The Winter is a furnace (three heavies, two of them C/C++), and
+      pushing 2804 to Winter delays the entire theory/AI line to Year 3. MATH 2000+ defers to Year 3.
+      For people who'd rather build kernels than count permutations — for one more year, anyway.</div>
+    </article>
+
+    <div class="hazard" style="margin-top:28px;">
+      <div class="hazard-strip" aria-hidden="true"></div>
+      <div class="hazard-body" style="padding-bottom:20px;">
+        <h2 style="font-size:22px;">Secondary track · the co-op variant</h2>
+        <p style="color:var(--ink-soft); max-width:88ch; margin-top:6px;">
+          BCS co-op runs the degree over five years with the <strong>first work term after second
+          year</strong> — so for co-op students, both second-year terms are still normal study terms
+          and every build above applies as-is. What changes is the stakes and the aftermath:
+        </p>
+        <div class="finding">
+          <span class="tag plan">Bar</span>
+          <p>Admission to the co-op option requires a <span class="m">Major CGPA of at least 8.00</span>
+          (roughly an A− across your COMP core). Second year <em>is</em> the application. Builds 02 and
+          03 exist for exactly this reason.</p>
+        </div>
+        <div class="finding">
+          <span class="tag plan">Drift</span>
+          <p>Once work terms start alternating, some later study terms land off-cycle — which is where
+          single-term courses bite. <span class="m">COMP 3007 (Winter-only)</span> and
+          <span class="m">COMP 3105 (Fall-pattern)</span> must be slotted into the right study terms of
+          your co-op sequence, or they'll stretch the degree. Banking 3005/3803 early (Build 04) buys
+          exactly this kind of slack.</p>
+        </div>
+        <div class="finding">
+          <span class="tag plan">Admin</span>
+          <p>Register for Fall <em>and</em> Winter the moment your time ticket opens, keep your sequence
+          map current with the co-op office, and confirm every "offered both terms" claim on Carleton
+          Central for the specific year you'll need it — patterns shift.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================ BIRD LIST ============================ -->
+<section id="birds">
+  <div class="wrap">
+    <p class="eyebrow">Buffer-slot candidates, with the caveats attached</p>
+    <h2 class="sec-title">The Bird List</h2>
+    <p class="sec-intro">
+      "Bird course" is student slang, not a guarantee — an easy course is easy <em>for the people who
+      found it easy</em> and reviewed it. Numbers below are easiness / usefulness scores out of 5
+      synthesized from public review sites; "easy if" is the honest condition attached. All of these
+      clear the BCS breadth definition unless flagged. Remember the 7.0-credit cap on 1000-level
+      courses when stacking these.
+    </p>
+    <div class="mini-grid">
+      <div class="mini">
+        <div class="mini-head"><span class="mc">BIOL 1902</span><span class="ms">≈4.8 / 4.8</span></div>
+        <p><strong>Natural History.</strong> The undisputed campus classic — video lectures about Canadian
+        wildlife, multiple-choice exams. Easy if you actually watch the videos; the questions come from
+        details, not vibes.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">ECON 1001</span><span class="ms">≈4.3 / 4.3</span></div>
+        <p><strong>Intro Microeconomics.</strong> Supply-demand logic that CS brains parse instantly, and
+        genuinely useful later. Easy if basic algebra doesn't scare you — which, in this program, it
+        doesn't. ECON 1002 (macro) continues the ride.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">CGSC 1001</span><span class="ms">popular pick</span></div>
+        <p><strong>Mysteries of the Mind.</strong> Cognitive science sampler — perception, language, AI
+        adjacency. Easy if you keep up with weekly readings; content overlaps nicely with AI-stream
+        interests. (CGSC 1005 is on the prohibited list — don't confuse them.)</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">FILM 1101</span><span class="ms">watch-and-write</span></div>
+        <p><strong>Intro to Film Studies.</strong> Weekly screenings plus essays. Easy if you can write a
+        coherent analytical page; a drag if essay-writing is your kryptonite. FILM 2001 exists when the
+        1000-level cap looms.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">MUSI 1002</span><span class="ms">no theory needed</span></div>
+        <p><strong>Exploring Music.</strong> Listening-based survey, no performance or notation skills
+        required. Easy if you attend and take notes on the listening list — recognition questions punish
+        skippers.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">PSYC 1001</span><span class="ms">≈3.9 / 4.2</span></div>
+        <p><strong>Intro Psych I.</strong> Huge sections, standardized multiple-choice testing, endless
+        study resources in circulation. Easy if memorization is a strength; PSYC 1002 completes the pair
+        and unlocks PSYC electives, incl. 2301 (Health Psych), another well-reviewed cruise.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">PHIL 2001 / 2003</span><span class="ms">2000-level ✓</span></div>
+        <p><strong>Intro Logic / Critical Thinking.</strong> Truth tables and argument forms — literally a
+        gentler replay of COMP 1805 material, at the 2000 level so it dodges the cap. Easy if you passed
+        1805; near-free marks for most of this cohort.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">CLCV 1002 / 1003</span><span class="ms">story-driven</span></div>
+        <p><strong>Greek &amp; Roman Civilization.</strong> Myths, emperors, scandals — lecture-and-exam
+        format with engaging content. Easy if you retain narrative detail; it is still a memorization
+        course under the togas.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">LAWS 1001 / 1002</span><span class="ms">reading-heavy</span></div>
+        <p><strong>Foundations of Law.</strong> Popular breadth pick with big-picture legal reasoning.
+        Easy if you keep up with readings weekly; the volume ambushes crammers. Useful background for
+        tech-policy and privacy interests.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">NEUR 1202 / 1203</span><span class="ms">science credit</span></div>
+        <p><strong>Neuroscience of Mental Health / Disorders.</strong> Well-reviewed, fills a Science
+        breadth slot, no labs. Easy if bio terminology sticks for you; heavier memorization than the
+        arts picks on this shelf.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">ASTR 1010</span><span class="ms">no-math track</span></div>
+        <p><strong>Introductory Astronomy.</strong> Conceptual tour of the universe, deliberately light on
+        equations (that's ASTR 1000's job). Easy if you show up; exam questions track lecture slides
+        closely. PHYS 1905 (Physics Behind Everyday Life) is the same energy from the physics department.</p>
+      </div>
+      <div class="mini">
+        <div class="mini-head"><span class="mc">LING 1100</span><span class="ms">CS-adjacent fun</span></div>
+        <p><strong>Mysteries of Language.</strong> How languages work, change, and break — pattern-matching
+        content that CS students tend to enjoy. Easy if you engage with problem sets; it's puzzles, not
+        prose.</p>
+      </div>
+    </div>
+    <p class="note-inline" style="max-width:85ch;">Anti-recommendations from the same review corpus: don't
+    pick a "bird" that fights your schedule (mandatory evening screenings, weekly tutorials with
+    attendance grades) during a three-heavy COMP term — the easiest course is the one whose deadlines
+    never collide with an assignment due at 11:59 on Brightspace.</p>
+  </div>
+</section>
+
+<!-- ============================ FINE PRINT ============================ -->
+<footer id="fineprint">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Fine print &amp; how to verify</h2>
+        <p>This guide is an independent synthesis compiled July 2026 from public sources. It is not
+        published, reviewed, or endorsed by Carleton University or the School of Computer Science.
+        Course offerings, instructors, delivery formats, and assessment schemes change every term —
+        sometimes after registration opens.</p>
+        <p style="margin-top:12px;">The <strong>single authoritative source</strong> for what is actually
+        offered, when, and with seats remaining is <strong>Carleton Central → Public Class Schedule</strong>
+        for your specific term, cross-checked against your <strong>Academic Audit</strong>. If this page
+        and Central disagree, Central wins. Requirements quoted here follow the 2026–27 Undergraduate
+        Calendar; students admitted under earlier calendars may follow different rules — your audit knows
+        which calendar governs you.</p>
+        <p style="margin-top:12px;">Every difficulty score, workload figure, and instructor observation on
+        this page is a <strong>synthesis of public student reviews and posted outlines</strong> — crowd
+        opinion with sample-size problems, not measurement. Strong students find hard courses easy;
+        the reverse also happens. Calibrate against your own first-year experience.</p>
+      </div>
+      <div>
+        <h2>Sources consulted</h2>
+        <div class="foot-plate">
+          <p><b>Official</b> — calendar.carleton.ca (2026–27 Undergraduate Calendar: BCS program pages,
+          COMP/STAT/MATH course descriptions, prohibited-course list); outline.scs.carleton.ca (course
+          outline archive, incl. COMP 2404-A Winter 2026, COMP 2402-A Summer 2026, COMP 2406 Winter 2025,
+          COMP 2401 Fall 2022, COMP 3804 Winter 2023); SCS "Courses and Registration" pages.</p>
+          <p style="margin-top:10px;"><b>Student-run</b> — ccss.carleton.ca guides ("Reducing Second Year
+          Workload", "Which Electives Should I Take?"); r/CarletonU threads (2019–2026).</p>
+          <p style="margin-top:10px;"><b>Review aggregators</b> — ratemycourses.io, coursicle.com,
+          ratemyprofessors.com (scores retrieved July 2026; samples range from a handful to ~250 reviews
+          per course).</p>
+        </div>
+        <p style="margin-top:14px; font-size:13px; color:var(--paper-dim);">Built as a single self-contained
+        HTML file — no scripts, no trackers, no external assets beyond Google Fonts. Share it, print it,
+        or email it whole. Good luck down there in the tunnels.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
